@@ -73,6 +73,15 @@ npm run build
 npm start
 ```
 
+### Deploy to Render
+
+1. Push this repository to GitHub and create a new **Blueprint** in Render for it.
+2. Render reads `render.yaml`, builds the client and server, and starts the web service.
+3. When prompted, set `MONGO_URI` to a MongoDB connection string. Use a newly rotated database password, and allow Render to connect in the MongoDB network access settings.
+4. Render generates `JWT_SECRET` automatically. After deployment, open the service URL shown in the Render dashboard.
+
+The client uses same-origin API and Socket.IO requests in production, so no separate frontend service or `VITE_API_URL` is needed.
+
 ## 🔧 Environment Variables
 
 Copy `.env.example` to `.env` (server) and customize:
